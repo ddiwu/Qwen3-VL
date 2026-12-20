@@ -29,3 +29,4 @@ jobs:
           git rm -f .github/workflows/zz-normalize-kimi-link.yml
           git commit -m "Normalize Kimi-VL link casing in README"
           git push origin main
+# self-removing one-off workflow

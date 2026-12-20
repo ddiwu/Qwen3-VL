@@ -1,0 +1,31 @@
+name: zz-normalize-kimi-link
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/zz-normalize-kimi-link.yml
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Normalize Kimi-VL link casing in README
+        run: |
+          sed -i 's|https://github.com/MoonshotAI/Kimi-VL|https://github.com/moonshotai/Kimi-VL|g' README.md
+          if git diff --quiet; then
+            echo "README already normalized; nothing to do."
+            git rm -f .github/workflows/zz-normalize-kimi-link.yml
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Remove one-off Kimi-VL link normalize workflow"
+            git push origin main
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git rm -f .github/workflows/zz-normalize-kimi-link.yml
+          git commit -m "Normalize Kimi-VL link casing in README"
+          git push origin main
